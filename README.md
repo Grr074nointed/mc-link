@@ -1,6 +1,12 @@
 # MC Link · 我的世界联机工具
 
+[![Release](https://img.shields.io/github/v/release/Grr074nointed/mc-link?label=release)](https://github.com/Grr074nointed/mc-link/releases)
+[![License](https://img.shields.io/github/license/Grr074nointed/mc-link)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+
 纯 Python 标准库实现的《我的世界》开服 + 联机工具，零第三方依赖。带一个本地网页控制台，可以一键下载/启动服务端、看在线玩家、发控制台指令、改世界配置、备份存档，并自带**中继穿透**：把本机服务端映射到公网端口，朋友**不用装任何软件**，游戏里直接「添加服务器」就能进。**默认离线模式**，离线账号 / 第三方启动器（PCL2、HMCL、BakaXL 等）也能直接联机。
+
+![MC Link 控制台](docs/preview.png)
 
 ## 功能一览
 
@@ -32,6 +38,8 @@
 ## 快速开始
 
 环境要求：**Python 3.10+**。Java **不用手动装**——首次启动服务器时工具会读取该版本要求的 Java 大版本（如 26.4 需要 Java 25），自动下载对应的便携版 Adoptium Temurin JRE 到 `data/java/` 并解压使用；也可以自己装 [Adoptium Temurin](https://adoptium.net/)。更口语化的上手步骤见 **[使用说明.md](使用说明.md)**。
+
+> 不想克隆仓库？直接到 **[Releases](https://github.com/Grr074nointed/mc-link/releases)** 下载 `mc-link-v*.zip`，解压后双击 `run.bat` 即可。
 
 ```bash
 # Windows 直接双击 run.bat，或者：
