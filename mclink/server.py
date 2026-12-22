@@ -238,6 +238,15 @@ class ServerManager:
                 lines = lines[-limit:]
             return {"lines": lines, "last": self._log_seq}
 
+    def _wait_log_contains(self, since: int, needle: str, timeout: float = 6.0) -> bool:
+        """等待服务端日志里出现指定文本（如 save-all flush 后的「Saved the game」）。"""
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if any(needle in x["text"] for x in self.logs_since(since)["lines"]):
+                return True
+            time.sleep(0.12)
+        return False
+
     # ------------------------------------------------------------------ 属性文件
     @property
     def properties_path(self) -> Path:
@@ -872,21 +881,51 @@ class ServerManager:
         name = f"{world_name}_{time.strftime('%Y%m%d_%H%M%S')}.zip"
         dest = self.backup_dir / name
         tmp = dest.with_suffix(".zip.part")
-        if self.status == "running":
-            self._add_log("[MC Link] 提示：服务器运行中备份，建议先执行 save-all 或停服以获得一致存档", "warn")
+        hot = self.status == "running"
+        save_paused = False
+        if hot:
+            # 运行中热备份：先暂停自动保存并强制把世界写盘，拿到尽量一致的存档
+            marker = self.logs_since(0)["last"]
+            save_paused = bool(self.send_command("save-off").get("ok"))
+            self.send_command("save-all flush")
+            if save_paused:
+                self._wait_log_contains(marker, "Saved the game", timeout=6.0)
+        skipped: list[str] = []
         try:
             with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
                 for root, _dirs, files in os.walk(world_dir):
                     for fn in files:
                         full = Path(root) / fn
-                        arc = Path(world_name) / full.relative_to(world_dir)
-                        zf.write(full, str(arc).replace("\\", "/"))
+                        rel = full.relative_to(world_dir).as_posix()
+                        arc = f"{world_name}/{rel}"
+                        if hot:
+                            # Windows 上 Java 会独占 session.lock（重启后自动重建），直接跳过
+                            if fn == "session.lock":
+                                skipped.append(rel)
+                                continue
+                            try:
+                                data = full.read_bytes()
+                            except PermissionError:
+                                skipped.append(rel)
+                                continue
+                            zf.writestr(arc, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+                        else:
+                            zf.write(full, arc)
             tmp.replace(dest)
         except Exception as e:  # noqa: BLE001
             tmp.unlink(missing_ok=True)
             return {"ok": False, "error": f"备份失败：{e}"}
-        self._add_log(f"[MC Link] 存档已备份：{name}", "sys")
-        return {"ok": True, "name": name}
+        finally:
+            if save_paused:
+                self.send_command("save-on")
+        note = ""
+        if skipped:
+            shown = "、".join(skipped[:3]) + (" 等" if len(skipped) > 3 else "")
+            note = f"（已跳过 {len(skipped)} 个被占用的文件：{shown}）"
+        self._add_log(f"[MC Link] 存档已备份{'（热备份）' if hot else ''}：{name}{note}", "sys")
+        if hot and skipped:
+            self._add_log("[MC Link] 被跳过的文件（如 session.lock）服务端重启时会自动重建，不影响恢复", "sys")
+        return {"ok": True, "name": name, "hot": hot, "skipped": skipped}
 
     def list_backups(self) -> list[dict]:
         items = []
@@ -912,23 +951,42 @@ class ServerManager:
             return {"ok": False, "error": "备份文件不存在"}
         world_name = self.properties().get("level-name") or "world"
         world_dir = self.server_dir / world_name
+        tmp_dir = self.server_dir / f".{world_name}.restore-tmp"
+        old_dir = None
         try:
             with zipfile.ZipFile(src) as zf:
                 names = zf.namelist()
                 top = {n.split("/", 1)[0] for n in names}
                 if world_name not in top:
                     return {"ok": False, "error": "备份内容与当前存档目录不匹配"}
-                if world_dir.exists():
-                    old = self.server_dir / f"{world_name}.before-restore"
-                    if old.exists():
-                        shutil.rmtree(old, ignore_errors=True)
-                    world_dir.rename(old)
-                    shutil.rmtree(old, ignore_errors=True)
-                zf.extractall(self.server_dir)
+                if tmp_dir.exists():
+                    shutil.rmtree(tmp_dir, ignore_errors=True)
+                # 先解压到临时目录，成功后再替换原存档，避免解压中途失败把存档弄丢
+                zf.extractall(tmp_dir)
+            if not (tmp_dir / world_name).is_dir():
+                return {"ok": False, "error": "备份内容不完整"}
+            if world_dir.exists():
+                old_dir = self.server_dir / f"{world_name}.before-restore-{time.strftime('%Y%m%d_%H%M%S')}"
+                world_dir.rename(old_dir)
+            (tmp_dir / world_name).rename(world_dir)
         except Exception as e:  # noqa: BLE001
+            if old_dir is not None and old_dir.exists() and not world_dir.exists():
+                try:
+                    old_dir.rename(world_dir)
+                except OSError:
+                    pass
             return {"ok": False, "error": f"恢复失败：{e}"}
-        self._add_log(f"[MC Link] 已从备份恢复存档：{safe}", "sys")
-        return {"ok": True}
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        kept = None
+        if old_dir is not None and old_dir.exists():
+            try:
+                shutil.rmtree(old_dir)
+            except BaseException:  # noqa: BLE001 - 旧存档清理失败不影响恢复结果
+                kept = old_dir.name
+        note = f"（旧存档保留在 {kept}/，可稍后手动删除）" if kept else ""
+        self._add_log(f"[MC Link] 已从备份恢复存档：{safe}{note}", "sys")
+        return {"ok": True, "kept_old": kept}
 
     # ------------------------------------------------------------------ 快照
     def _cached_ping(self, host: str, port: int, ttl: float = 0.8) -> dict:

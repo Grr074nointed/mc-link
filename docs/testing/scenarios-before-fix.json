@@ -1,0 +1,291 @@
+{
+  "started_at": "2026-12-23 01:22:53",
+  "steps": {
+    "s1_offline_console": {
+      "bot": "Alice",
+      "login_s": "0.84",
+      "spawn_s": "0.86",
+      "spawn_pos": [
+        -3.5,
+        81,
+        1.5
+      ],
+      "protocol": 775,
+      "state_online": 1,
+      "state_names": [
+        "Alice"
+      ],
+      "ping_online": true,
+      "ping_players": {
+        "online": 1,
+        "max": 10,
+        "sample": [
+          "Alice"
+        ]
+      },
+      "list_log": "[01:22:55] [Server thread/INFO]: There are 1 of a max of 10 players online: Alice",
+      "say_received_by_bot": "[Server] 联机测试大家好",
+      "op_log": "[01:22:56] [Server thread/INFO]: Made Alice a server operator",
+      "ops_json_has_alice": true,
+      "deop_log": "[01:22:56] [Server thread/INFO]: Made Alice a server operator",
+      "bot_chat_echo": "<Alice> 你好，来自离线客户端",
+      "online_after_quit": 0,
+      "bot_events_tail": [
+        {
+          "t": "0.86",
+          "event": "spawn",
+          "pos": [
+            -3.5,
+            81,
+            1.5
+          ],
+          "gameMode": "survival",
+          "protocol": 775,
+          "wall": 1.24
+        },
+        {
+          "t": "1.38",
+          "event": "msg",
+          "text": "<Alice> 你好，来自离线客户端",
+          "wall": 1.76
+        },
+        {
+          "t": "2.84",
+          "event": "msg",
+          "text": "[Server] 联机测试大家好",
+          "wall": 3.23
+        },
+        {
+          "t": "3.17",
+          "event": "msg",
+          "text": "[Server: Made Alice a server operator]",
+          "wall": 3.55
+        },
+        {
+          "t": "24.20",
+          "event": "end",
+          "reason": "life done",
+          "wall": 24.59
+        }
+      ]
+    },
+    "s2_multi_direct": {
+      "error": "TypeError: type str doesn't define __round__ method"
+    },
+    "s7_whitelist": {
+      "whitelist_add_log": "> whitelist add WhiteAlice",
+      "allowed_spawn": false,
+      "allowed_spawn_s": null,
+      "blocked_event": {
+        "t": "0.44",
+        "event": "kicked",
+        "reason": "{\"translate\":\"multiplayer.disconnect.not_whitelisted\"}",
+        "wall": 0.87
+      },
+      "whitelist_off_log": "[01:23:40] [Server thread/INFO]: Removed WhiteAlice from the whitelist"
+    },
+    "s8_backup_restore": {
+      "create_ok": false,
+      "create_error": "备份失败：[Errno 13] Permission denied",
+      "backup_name": null,
+      "create_ms": 57.8
+    },
+    "s3_relay_join": {
+      "probe_ok": true,
+      "probe_latency_ms": 1.0,
+      "probe_api_ms": 17.7,
+      "start_resp": {
+        "ok": true
+      },
+      "tunnel_ready_s": 0.03,
+      "address": "127.0.0.1:30000",
+      "code": "MCTEST",
+      "tunnel_port": 30000,
+      "join_target": "127.0.0.1:30000",
+      "duplicate_code_error": "房间码 MCTEST 已被占用，请换一个",
+      "relay_bob_spawn_s": "1.05",
+      "relay_carol_spawn_s": "1.05",
+      "relay_bob_events_if_failed": null,
+      "relay_carol_events_if_failed": null,
+      "state_online": 2,
+      "state_names": [
+        "RelayBob",
+        "RelayCarol"
+      ],
+      "tunnel_connections": 2,
+      "tunnel_total": 2,
+      "bob_chat_received_by_carol": true,
+      "carol_own_chat_echo": "<RelayBob> 通过中继发送的聊天消息",
+      "heartbeat_latency_samples": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "heartbeat_latency_stats": {
+        "n": 23,
+        "min": 0.2,
+        "p50": 0.2,
+        "p95": 0.6,
+        "max": 0.6,
+        "avg": 0.37
+      }
+    },
+    "s4_tunnel_player_error": {
+      "stop_s": 0.71,
+      "player_events": [
+        {
+          "t": "2.22",
+          "event": "end",
+          "reason": "socketClosed",
+          "wall": 2.62
+        }
+      ],
+      "last_player_error": "01:24:10 玩家 127.0.0.1:50128 接入失败：本机服务端没有运行（127.0.0.1:25565），先启动服务器再让朋友进",
+      "tunnel_logs": [
+        "玩家 127.0.0.1:61296 尝试加入（流 #1）",
+        "玩家 127.0.0.1:61297 尝试加入（流 #2）",
+        "玩家 127.0.0.1:61296 已断开（流 #1）",
+        "玩家 127.0.0.1:61297 已断开（流 #2）",
+        "玩家 127.0.0.1:50128 尝试加入（流 #3）",
+        "玩家 127.0.0.1:50128 接入失败：本机服务端没有运行（127.0.0.1:25565），先启动服务器再让朋友进"
+      ],
+      "start_s": 8.25,
+      "last_player_error_after_restart": null,
+      "player_after_restart_spawn": true,
+      "player_after_restart_spawn_s": "1.69"
+    },
+    "s5_tunnel_reconnect": {
+      "address_before": "127.0.0.1:30000",
+      "reconnects_before": 0,
+      "detect_disconnect_s": 0.0,
+      "state_after_kill": {
+        "running": true,
+        "connected": false,
+        "error": "与中继服务器的连接已断开",
+        "reconnects": 1,
+        "address": "127.0.0.1:30000",
+        "connections": 0
+      },
+      "probe_while_down": {
+        "ok": false,
+        "error": "连接被拒绝：127.0.0.1:7000 上没有中继在运行（或端口写错了）"
+      },
+      "reconnect_after_relay_up_s": 0.28,
+      "reconnect_from_relay_restart_s": 4.42,
+      "address_after": "127.0.0.1:30000",
+      "address_same": true,
+      "reconnects_after": 2,
+      "latency_ms_after": 0.2,
+      "player_spawn_after_reconnect": true,
+      "player_spawn_s": "0.90"
+    },
+    "s6_auth_mode": {
+      "switch_online_resp": {
+        "ok": true,
+        "offline_mode": false,
+        "error": null
+      },
+      "online_mode_prop": "true",
+      "enforce_secure_profile_prop": "false",
+      "stop_for_online_s": 0.71,
+      "start_online_s": 9.16,
+      "online_mode_state": false,
+      "offline_client_events": [
+        {
+          "t": "1.39",
+          "event": "kicked",
+          "reason": "{\"translate\":\"multiplayer.disconnect.unverified_username\"}",
+          "wall": 3.05
+        },
+        {
+          "t": "1.40",
+          "event": "end",
+          "reason": "socketClosed",
+          "wall": 3.05
+        }
+      ],
+      "server_kick_log": "[01:25:06] [Server thread/INFO]: OfflineDave (/127.0.0.1:50225) lost connection: Failed to verify username!",
+      "switch_offline_resp": {
+        "ok": true,
+        "offline_mode": true,
+        "error": null
+      },
+      "stop_for_offline_s": 0.68,
+      "start_offline_s": 8.98,
+      "offline_mode_state": true,
+      "offline_client_spawn_after_switch_back": true,
+      "offline_client_spawn_s": "1.74"
+    },
+    "s10_api_latency": {
+      "state_ms": {
+        "n": 30,
+        "min": 3.7,
+        "p50": 25.4,
+        "p95": 32.9,
+        "max": 35.4,
+        "avg": 22.15
+      },
+      "logs_ms": {
+        "n": 10,
+        "min": 2.1,
+        "p50": 16.1,
+        "p95": 28.2,
+        "max": 28.2,
+        "avg": 15.73
+      },
+      "state_samples_ms": [
+        35.4,
+        3.8,
+        19.2,
+        28.5,
+        13.4,
+        28.7,
+        3.8,
+        24.0,
+        28.6,
+        14.5,
+        3.7,
+        22.4,
+        32.9,
+        28.7,
+        24.6,
+        27.5,
+        26.4,
+        27.8,
+        27.6,
+        28.9,
+        27.3,
+        14.3,
+        13.9,
+        32.4,
+        28.4,
+        14.2,
+        30.3,
+        25.4,
+        3.8,
+        24.0
+      ]
+    }
+  },
+  "finished_at": "2026-12-23 01:25:39"
+}

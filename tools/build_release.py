@@ -45,7 +45,10 @@ def collect_files() -> list[tuple[Path, Path]]:
             continue
         if any(part in EXCLUDE_DIRS for part in rel.parts[:-1]):
             continue
-        if rel.name in EXCLUDE_FILES or p.suffix.lower() in EXCLUDE_SUFFIXES:
+        if rel.name in EXCLUDE_FILES:
+            continue
+        # docs/testing/relay.log 是实测原始数据，需随报告一起打包
+        if p.suffix.lower() in EXCLUDE_SUFFIXES and rel.as_posix() != "docs/testing/relay.log":
             continue
         items.append((p, rel))
     items.sort(key=lambda x: x[1].as_posix())

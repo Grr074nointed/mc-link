@@ -1,0 +1,105 @@
+{
+  "collected_at": "2026-12-23 02:53:52",
+  "sections": {
+    "env": {
+      "os": "win32",
+      "python": "3.13.14",
+      "logical_cpus": 16,
+      "node": "v22.23.4",
+      "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS"
+    },
+    "server_26_1_warm_start": [
+      {
+        "cycle": 1,
+        "ready_s": 7.23,
+        "ping_latency_ms": 16.4,
+        "java_ws_mb": 726.0,
+        "console_ws_mb": 43.2,
+        "stop_s": 0.51
+      },
+      {
+        "cycle": 2,
+        "ready_s": 7.19,
+        "ping_latency_ms": 16.2,
+        "java_ws_mb": 722.8,
+        "console_ws_mb": 43.3,
+        "stop_s": 0.5
+      }
+    ],
+    "server_26_4_1_warm_start": [
+      {
+        "cycle": 1,
+        "ready_s": 8.78,
+        "ping_latency_ms": 17.5,
+        "java_ws_mb": 687.2,
+        "console_ws_mb": 39.8,
+        "stop_s": 0.51
+      }
+    ],
+    "tunnel_throughput": {
+      "tunnel_address": "127.0.0.1:30000",
+      "heartbeat_latency_ms": {
+        "n": 20,
+        "min": 0.3,
+        "p50": 0.3,
+        "p95": 0.3,
+        "max": 0.3,
+        "avg": 0.3
+      },
+      "download_32mb": [
+        {
+          "bytes": 33554432,
+          "seconds": 0.045,
+          "mb_per_s": 705.9
+        },
+        {
+          "bytes": 33554432,
+          "seconds": 0.05,
+          "mb_per_s": 636.8
+        },
+        {
+          "bytes": 33554432,
+          "seconds": 0.049,
+          "mb_per_s": 657.4
+        }
+      ],
+      "upload_32mb": [
+        {
+          "bytes": 33554432,
+          "seconds": 0.084,
+          "mb_per_s": 383.1
+        },
+        {
+          "bytes": 33554432,
+          "seconds": 0.046,
+          "mb_per_s": 699.5
+        },
+        {
+          "bytes": 33554432,
+          "seconds": 0.048,
+          "mb_per_s": 661.5
+        }
+      ],
+      "download_mb_per_s_avg": 666.7,
+      "upload_mb_per_s_avg": 581.4,
+      "relay_process_ws_mb": 30.7
+    },
+    "concurrent_5_players": {
+      "ready_s": 7.2,
+      "online_players": 5,
+      "procs_with_5_players": {
+        "java_server": {
+          "pid": 25152,
+          "ws_mb": 784.1,
+          "cpu_pct_one_core": 247.2
+        },
+        "console_python": {
+          "pid": 27476,
+          "ws_mb": 43.2,
+          "cpu_pct_one_core": 0.0
+        }
+      }
+    }
+  },
+  "finished_at": "2026-12-23 02:55:01"
+}

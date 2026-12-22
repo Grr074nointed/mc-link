@@ -750,7 +750,7 @@ function bindEvents() {
     $("btn-backup").disabled = true;
     try {
       const r = await api("/api/backup/create", {});
-      if (r.ok) toast("备份完成：" + r.name, "ok");
+      if (r.ok) toast(r.hot ? "热备份完成：" + r.name + "（已先落盘，被占用文件自动跳过）" : "备份完成：" + r.name, "ok");
       else toast(r.error || "备份失败", "err", 4200);
       loadBackups();
     } finally {

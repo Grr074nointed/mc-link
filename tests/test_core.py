@@ -12,6 +12,7 @@ import tempfile
 import threading
 import time
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -466,6 +467,36 @@ class BackupTests(unittest.TestCase):
             sm = ServerManager(Path(td))
             r = sm.restore_backup("../evil.zip")
             self.assertFalse(r["ok"])
+
+    def test_hot_backup_skips_locked_files(self) -> None:
+        """运行中热备份：被 Java 独占的文件（如 session.lock）应被跳过而不是整体失败。"""
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as td:
+            sm = ServerManager(Path(td))
+            world = sm.server_dir / "world"
+            (world / "region").mkdir(parents=True)
+            (world / "level.dat").write_bytes(b"LEVELDATA")
+            (world / "region" / "r.0.0.mca").write_bytes(b"REGION")
+            (world / "session.lock").write_bytes(b"LOCKED")
+            sm.status = "running"  # 没有真实进程：save-off/save-all 发不出去，跳过等待直接热备份
+            real_write = zipfile.ZipFile.write
+
+            def flaky_write(self, filename, arcname=None, *a, **kw):
+                if str(filename).endswith("session.lock"):
+                    raise PermissionError(13, "Permission denied", str(filename))
+                return real_write(self, filename, arcname, *a, **kw)
+
+            with mock.patch.object(zipfile.ZipFile, "write", flaky_write):
+                r = sm.create_backup()
+            self.assertTrue(r["ok"], r)
+            self.assertTrue(r["hot"])
+            self.assertEqual(r["skipped"], ["session.lock"])
+            with zipfile.ZipFile(sm.backup_dir / r["name"]) as zf:
+                names = set(zf.namelist())
+            self.assertIn("world/level.dat", names)
+            self.assertIn("world/region/r.0.0.mca", names)
+            self.assertNotIn("world/session.lock", names)
 
 
 class ConfigTests(unittest.TestCase):
