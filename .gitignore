@@ -1,0 +1,23 @@
+# 运行时数据：服务端、便携版 Java、存档备份、缓存、配置
+data/
+
+# 发布打包产物
+dist/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 日志
+*.log
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

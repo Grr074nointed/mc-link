@@ -1,0 +1,10 @@
+# 统一换行与二进制判定
+* text=auto
+
+# run.bat 为 GBK + CRLF，必须原样保存，不做任何行尾转换
+*.bat -text
+
+# 二进制资源
+*.png binary
+*.jpg binary
+*.zip binary
