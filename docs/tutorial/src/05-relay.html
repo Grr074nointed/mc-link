@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1280px; height: 860px; }
+  .arch { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 18px; margin-top: 24px; align-items: stretch; }
+  .node { padding: 16px 18px; text-align: center; position: relative; }
+  .node .ico { width: 42px; height: 42px; margin: 0 auto 8px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; }
+  .node b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .node span { color: #93a39b; font-size: 13.5px; line-height: 1.55; display: block; }
+  .node.relay { border-color: rgba(107,217,104,.45); background: linear-gradient(180deg, rgba(25,44,33,.96), rgba(15,25,21,.96)); }
+  .node .ports { display: inline-flex; gap: 6px; margin-top: 8px; }
+  .node .ports i { font-style: normal; font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(107,217,104,.12); color: #9ff09a; border: 1px solid rgba(107,217,104,.22); }
+  .flowline { position: absolute; top: 50%; font-size: 20px; color: #4a6057; transform: translateY(-50%); }
+  .arch { position: relative; }
+  .arch .l1 { left: calc(33.33% - 10px); } .arch .l2 { left: calc(66.66% - 10px); }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .st { padding: 15px 18px; display: flex; gap: 13px; }
+  .st .n { width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #07110a; background: linear-gradient(180deg, #8db9ff, #5a8df0); }
+  .st b { display: block; font-size: 16.5px; margin-bottom: 4px; }
+  .st span { color: #a6b6ae; font-size: 14px; line-height: 1.6; }
+  .code { margin-top: 8px; padding: 9px 12px; border-radius: 8px; background: #0a100e; border: 1px solid #22302b; font-family: "Cascadia Mono", Consolas, monospace; font-size: 12.5px; color: #bfe8c0; white-space: nowrap; overflow: hidden; }
+  .warn { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(255,193,94,.08); border: 1px solid rgba(255,193,94,.24); color: #ffd9a0; font-size: 14.5px; line-height: 1.6; }
+  .warn b { color: #ffd08a; }
+</style>
+<body>
+<div class="wrap" style="padding: 34px 50px;">
+  <div class="kicker"><svg class="cube" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z" fill="#5fc45c"/><path d="M3 7l9 4.5L21 7M12 11.5V21.5" stroke="#0b1a0f" stroke-width="1.4" opacity=".55"/></svg>方式 B · 异地公网联机</div>
+  <h1 style="font-size:38px;margin-top:10px">异地朋友：<span class="accent">一台公网机器跑中继</span></h1>
+  <p class="sub" style="font-size:16.5px">中继只负责转发流量；<b style="color:#cfe0d7">朋友不用装任何东西</b>，只要在游戏里填地址。</p>
+
+  <div class="arch">
+    <div class="card node"><div class="ico" style="background:rgba(107,217,104,.13);color:#8fe98c">A</div><b>房主电脑</b><span>MC Link 控制台<br>本机服务端 25565<br>+ 开启联机房间</span></div>
+    <div class="card node relay"><div class="ico" style="background:rgba(86,156,255,.13);color:#8db9ff">⇄</div><b>公网中继（VPS / NAS）</b><span>运行 <span class="mono">mc_link.py relay</span><br>把公网端口转发给房主</span><div class="ports"><i>控制 7000</i><i>房间 30000-30010</i></div></div>
+    <div class="card node"><div class="ico" style="background:rgba(255,193,94,.13);color:#ffd08a">B</div><b>朋友电脑</b><span>打开 PCL2 / HMCL / BakaXL<br>「添加服务器」填公网地址<br>不需要装 MC Link</span></div>
+    <div class="flowline l1">→</div><div class="flowline l2">→</div>
+  </div>
+
+  <div class="steps">
+    <div class="card st"><div class="n">1</div><div><b>准备一台有公网 IP 的机器</b><span>云服务器 / 有公网 IP 的 NAS 都行，把整个 <span class="mono">mc-link</span> 文件夹传上去。</span></div></div>
+    <div class="card st"><div class="n">2</div><div><b>在公网机器启动中继并放行端口</b><span>安全组 / 防火墙放行 TCP 7000 和 30000-30010：</span><div class="code">python mc_link.py relay --port 7000 --range 30000-30010 --public-host 你的公网IP</div></div></div>
+    <div class="card st"><div class="n">3</div><div><b>回到房主电脑的控制台开房</b><span>「联机大厅」填中继地址 + 7000 → 点「测试延迟」显示 ✓ → 点「开启联机房间」。</span></div></div>
+    <div class="card st"><div class="n">4</div><div><b>把开房后的地址发给朋友</b><span>点「复制地址」或「复制邀请文案」（自动带版本号和离线登录步骤）。</span></div></div>
+  </div>
+
+  <div class="warn">⚠ <b>最常见的错：</b>朋友填成了中继控制端口 <span class="mono">7000</span>。正确的是开房后页面显示的<b>房间地址</b>，例如 <span class="mono">1.2.3.4:30001</span>。</div>
+</div>
+</body></html>

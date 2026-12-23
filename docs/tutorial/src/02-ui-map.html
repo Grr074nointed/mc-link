@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1440px; height: 1900px; background: #0b0f0e; }
+  .shot { position: absolute; inset: 0; width: 1440px; height: 1900px; }
+  .shot img { width: 1440px; height: 1900px; display: block; }
+  .hl { position: absolute; border: 2px solid rgba(107,217,104,.55); border-radius: 20px; box-shadow: 0 0 0 4px rgba(107,217,104,.07), inset 0 0 30px rgba(107,217,104,.05); pointer-events: none; }
+  .hl.blue { border-color: rgba(86,156,255,.5); box-shadow: 0 0 0 4px rgba(86,156,255,.06), inset 0 0 30px rgba(86,156,255,.04); }
+  .hl.gold { border-color: rgba(255,193,94,.5); box-shadow: 0 0 0 4px rgba(255,193,94,.06), inset 0 0 30px rgba(255,193,94,.04); }
+  .pin {
+    position: absolute; width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 19px; font-weight: 800; color: #07110a;
+    background: linear-gradient(180deg, #8ff08a, #55c95f);
+    border: 3px solid #0c1311; box-shadow: 0 6px 16px rgba(0,0,0,.5);
+    transform: translate(-50%, -50%);
+  }
+  .pin.blue { background: linear-gradient(180deg, #8db9ff, #5a8df0); }
+  .pin.gold { background: linear-gradient(180deg, #ffd08a, #e9a94a); }
+  .legend { position: absolute; left: 72px; right: 72px; top: 1436px; }
+  .legend h2 { margin: 0 0 6px; font-size: 32px; letter-spacing: -.3px; }
+  .legend .lead { color: #93a39b; font-size: 17px; margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .item { display: flex; gap: 14px; padding: 18px 18px 17px; border-radius: 16px; background: linear-gradient(180deg, rgba(22,31,28,.94), rgba(15,22,20,.94)); border: 1px solid #22302b; }
+  .item .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #07110a; flex: none; background: linear-gradient(180deg, #8ff08a, #55c95f); }
+  .item.blue .n { background: linear-gradient(180deg, #8db9ff, #5a8df0); }
+  .item.gold .n { background: linear-gradient(180deg, #ffd08a, #e9a94a); }
+  .item b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .item span { color: #9fb0a8; font-size: 14.5px; line-height: 1.62; }
+  .item .mono { color: #cfe0d7; }
+</style>
+<body>
+  <div class="shot"><img src="../../preview.png" alt="MC Link 控制台界面"></div>
+
+  <div class="hl" style="left:79px;top:100px;width:718px;height:641px"></div>
+  <div class="hl blue" style="left:823px;top:100px;width:535px;height:531px"></div>
+  <div class="hl blue" style="left:79px;top:783px;width:718px;height:421px"></div>
+  <div class="hl" style="left:823px;top:639px;width:535px;height:219px"></div>
+  <div class="hl gold" style="left:823px;top:867px;width:535px;height:347px"></div>
+  <div class="hl gold" style="left:79px;top:1218px;width:718px;height:149px"></div>
+
+  <div class="pin" style="left:79px;top:100px">1</div>
+  <div class="pin" style="left:823px;top:100px">2</div>
+  <div class="pin blue" style="left:79px;top:783px">3</div>
+  <div class="pin blue" style="left:823px;top:639px">4</div>
+  <div class="pin gold" style="left:823px;top:867px">5</div>
+  <div class="pin gold" style="left:79px;top:1218px">6</div>
+
+  <div class="legend">
+    <h2>认识界面：这 6 块分别管什么</h2>
+    <p class="lead">这是「已经开好房、服务器运行中」时的样子。第一次用只需要先看 ②，开服后再看 ①。</p>
+    <div class="grid">
+      <div class="item"><div class="n">1</div><div><b>联机大厅</b><span>开房后显示公网地址、房间码、连接数、中继延迟；底部是局域网地址（同 Wi-Fi 用这个）。</span></div></div>
+      <div class="item"><div class="n">2</div><div><b>服务端控制台</b><span>实时日志 + 输入指令：<span class="mono">list</span>、<span class="mono">op 玩家名</span>、<span class="mono">say 内容</span>；带快捷按钮。</span></div></div>
+      <div class="item blue"><div class="n">3</div><div><b>开服控制</b><span>第一次先来这里：勾选 EULA → 启动服务器；账号模式默认「离线模式」，不用改。</span></div></div>
+      <div class="item blue"><div class="n">4</div><div><b>存档备份</b><span>一键备份世界（运行中也能备份）；列表里点「恢复」，恢复前要先停服。</span></div></div>
+      <div class="item gold"><div class="n">5</div><div><b>世界配置</b><span>MOTD 标语、人数、模式、难度、视距、PVP、白名单等；保存后重启生效。</span></div></div>
+      <div class="item gold"><div class="n">6</div><div><b>在线玩家</b><span>实时人数、玩家名、MOTD、版本与延迟；没人时显示「暂无玩家在线」。</span></div></div>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1280px; height: 720px; }
+  .wrap { padding: 38px 56px 34px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+  .step { padding: 24px 24px 20px; position: relative; overflow: hidden; min-height: 340px; display: flex; flex-direction: column; }
+  .step .num {
+    width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+    font-size: 22px; font-weight: 800; color: #07110a;
+    background: linear-gradient(180deg, #86ef82, #4fc45a);
+    box-shadow: 0 8px 20px rgba(79,196,90,.28);
+  }
+  .step h2 { font-size: 25px; margin: 18px 0 10px; letter-spacing: -.2px; }
+  .step p { margin: 0; color: #a6b6ae; font-size: 16px; line-height: 1.72; }
+  .step .tag { margin-top: auto; padding-top: 16px; }
+  .step .ghost { position: absolute; right: 16px; top: 12px; font-size: 74px; font-weight: 900; color: rgba(255,255,255,.035); }
+  .arrow { position: absolute; top: 205px; font-size: 26px; color: #3d5149; font-weight: 900; }
+  .a1 { left: 414px; } .a2 { left: 844px; }
+  .route { margin-top: 18px; display: flex; gap: 14px; }
+  .route .card { flex: 1; padding: 15px 18px; display: flex; align-items: center; gap: 14px; }
+  .route b { font-size: 15px; display: block; margin-bottom: 3px; }
+  .route span { font-size: 14px; color: #93a39b; line-height: 1.5; }
+  .route .ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; font-size: 18px; }
+  .ico.g { background: rgba(107,217,104,.13); color: #8fe98c; }
+  .ico.b { background: rgba(86,156,255,.13); color: #8db9ff; }
+  .warn { margin-top: 14px; padding: 12px 18px; border-radius: 13px; background: rgba(255,193,94,.08); border: 1px solid rgba(255,193,94,.24); color: #ffd9a0; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+  .warn b { color: #ffd08a; }
+</style>
+<body>
+<div class="wrap">
+  <div class="kicker"><svg class="cube" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z" fill="#5fc45c"/><path d="M3 7l9 4.5L21 7M12 11.5V21.5" stroke="#0b1a0f" stroke-width="1.4" opacity=".55"/></svg>MC LINK · 60 秒上手</div>
+  <h1>第一次用？只做这 <span class="accent">三步</span></h1>
+  <p class="sub">不用装 Java，不用记命令；所有操作都在浏览器网页里完成。</p>
+
+  <div class="steps">
+    <div class="card step">
+      <div class="ghost">01</div>
+      <div class="num">1</div>
+      <h2>双击 run.bat</h2>
+      <p>会弹出一个黑色窗口，<b>别关它</b>（最小化即可）。<br>浏览器自动打开控制台：<span class="mono accent">127.0.0.1:8765</span></p>
+      <div class="tag"><span class="pill green">打开网页控制台</span></div>
+    </div>
+    <div class="card step">
+      <div class="ghost">02</div>
+      <div class="num">2</div>
+      <h2>勾 EULA → 启动服务器</h2>
+      <p>在「开服控制」里勾选同意 EULA，点 <b>▶ 启动服务器</b>。<br>第一次会自动下载 Java 和服务端，等顶栏变成「服务器运行中」。</p>
+      <div class="tag"><span class="pill blue">等 10 秒左右</span></div>
+    </div>
+    <div class="card step">
+      <div class="ghost">03</div>
+      <div class="num">3</div>
+      <h2>选联机方式 → 发地址</h2>
+      <p>朋友在<b>同一个 Wi-Fi</b>：复制局域网地址给他。<br><b>异地朋友</b>：用中继开房，把公网地址发给他。</p>
+      <div class="tag"><span class="pill green">复制地址 / 邀请文案</span></div>
+    </div>
+  </div>
+
+  <div class="route">
+    <div class="card"><div class="ico g">A</div><div><b>同 Wi-Fi / 局域网</b><span>不用中继，复制 <span class="mono">192.168.x.x:25565</span> 即可</span></div></div>
+    <div class="card"><div class="ico b">B</div><div><b>异地公网联机</b><span>需要一台有公网 IP 的机器跑中继，详见第 4 张图</span></div></div>
+  </div>
+
+  <div class="warn">⚠ <span><b>记住顺序：先开服 → 再开房 → 最后发地址。</b>服务器没启动时，朋友一定进不来。</span></div>
+</div>
+</body></html>

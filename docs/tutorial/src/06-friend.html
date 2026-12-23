@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1280px; height: 720px; }
+  .cols { display: grid; grid-template-columns: 1.02fr .98fr; gap: 26px; margin-top: 26px; }
+  .invite { padding: 22px 24px; }
+  .invite .tag { font-size: 13px; color: #7f9188; letter-spacing: .08em; margin-bottom: 12px; }
+  .bubble { background: #0d1412; border: 1px solid #24332d; border-radius: 14px 14px 14px 4px; padding: 18px 20px; }
+  .bubble .title { font-size: 16px; font-weight: 800; color: #8fe98c; margin-bottom: 10px; }
+  .bubble .row { display: flex; gap: 8px; font-size: 15px; line-height: 1.85; color: #cfe0d7; }
+  .bubble .row i { font-style: normal; color: #7f9188; flex: none; }
+  .bubble .row b { color: #fff; }
+  .bubble .hr { height: 1px; background: #1d2925; margin: 10px 0; }
+  .bubble .steps { font-size: 14px; color: #a6b6ae; line-height: 1.75; }
+  .bubble .steps b { color: #e8f0ec; }
+  .copyline { margin-top: 14px; display: flex; align-items: center; gap: 10px; color: #93a39b; font-size: 14px; }
+  .copyline .btn { padding: 6px 12px; border-radius: 8px; background: #17301f; border: 1px solid #2b5738; color: #9ff09a; font-weight: 700; font-size: 13px; }
+  .steps3 .step { display: flex; gap: 15px; padding: 17px 18px; margin-bottom: 13px; }
+  .steps3 .n { width: 36px; height: 36px; border-radius: 11px; flex: none; display: grid; place-items: center; font-size: 18px; font-weight: 800; color: #07110a; background: linear-gradient(180deg, #ffd08a, #e9a94a); }
+  .steps3 b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .steps3 span { color: #a6b6ae; font-size: 14.5px; line-height: 1.6; }
+  .hint { margin-top: 6px; padding: 13px 17px; border-radius: 13px; background: rgba(107,217,104,.07); border: 1px solid rgba(107,217,104,.22); color: #bfe8c0; font-size: 14.5px; line-height: 1.6; }
+</style>
+<body>
+<div class="wrap">
+  <div class="kicker"><svg class="cube" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z" fill="#5fc45c"/><path d="M3 7l9 4.5L21 7M12 11.5V21.5" stroke="#0b1a0f" stroke-width="1.4" opacity=".55"/></svg>朋友视角 · 离线账号也能进</div>
+  <h1>开房后点<span class="accent">「复制邀请文案」</span>，直接发微信</h1>
+  <p class="sub">朋友不需要装 MC Link，按文案里的三步操作就行。</p>
+
+  <div class="cols">
+    <div class="card invite">
+      <div class="tag">发给朋友的邀请文案（示例）</div>
+      <div class="bubble">
+        <div class="title">MC Link 联机邀请</div>
+        <div class="row"><i>服务器</i><b class="mono">1.2.3.4:30001</b></div>
+        <div class="row"><i>版本</i><b>Minecraft Java 26.4.1</b>（必须一致）</div>
+        <div class="row"><i>账号</i><b>离线登录即可</b>（PCL2 / HMCL / BakaXL 都行）</div>
+        <div class="hr"></div>
+        <div class="steps">
+          <b>①</b> 启动器选「离线登录」，起个名字（2-16 位，别和别人重名）<br>
+          <b>②</b> 启动和服务器<b>相同的版本</b><br>
+          <b>③</b> 多人游戏 → 添加服务器 → 粘贴上面的地址 → 加入
+        </div>
+      </div>
+      <div class="copyline"><span class="btn">复制邀请文案</span><span>在「联机大厅」开房后出现，自动带上你的地址和版本号</span></div>
+    </div>
+
+    <div class="steps3">
+      <div class="card step"><div class="n">1</div><div><b>选「离线登录」，起个名字</b><span>PCL2 / HMCL / BakaXL 都支持；正版账号也能进离线模式的服务器。</span></div></div>
+      <div class="card step"><div class="n">2</div><div><b>版本对齐</b><span>朋友客户端版本必须和服务端一致；版本号看页面「朋友怎么进」第 2 步。</span></div></div>
+      <div class="card step"><div class="n">3</div><div><b>多人游戏 → 添加服务器</b><span>服务器地址填邀请里的地址（不是中继的 7000 端口），保存后双击加入。</span></div></div>
+      <div class="hint"><b>提示：</b>离线模式下名字就是身份：改名 = 换人，背包和权限不会继承。提醒朋友别乱改名。</div>
+    </div>
+  </div>
+</div>
+</body></html>

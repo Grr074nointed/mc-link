@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1280px; height: 720px; }
+  .cols { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; margin-top: 28px; }
+  .step { display: flex; gap: 16px; padding: 18px 20px; margin-bottom: 14px; }
+  .step .n { width: 36px; height: 36px; border-radius: 11px; flex: none; display: grid; place-items: center; font-size: 18px; font-weight: 800; color: #07110a; background: linear-gradient(180deg, #86ef82, #4fc45a); }
+  .step > div > b { display: block; font-size: 19px; margin-bottom: 5px; }
+  .step span { color: #a6b6ae; font-size: 15px; line-height: 1.65; }
+  .step span b { display: inline; font-size: inherit; margin: 0; color: #e8f0ec; }
+  .mock { padding: 24px; position: relative; }
+  .mock .tag { font-size: 13px; color: #7f9188; letter-spacing: .08em; margin-bottom: 12px; }
+  .mock h3 { margin: 0 0 8px; font-size: 17px; color: #cfe0d7; font-weight: 600; }
+  .addrbox { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #0d1412; border: 1px solid #24332d; margin-top: 8px; }
+  .addrbox .addr { font-family: "Cascadia Mono", Consolas, monospace; font-size: 22px; color: #e8f0ec; font-weight: 700; letter-spacing: .2px; }
+  .btn { padding: 9px 16px; border-radius: 9px; background: #1d2a25; border: 1px solid #2e4139; color: #cfe0d7; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .mock .note { margin-top: 16px; padding: 12px 14px; border-radius: 11px; background: rgba(255,193,94,.08); border: 1px solid rgba(255,193,94,.22); color: #ffd9a0; font-size: 14px; line-height: 1.65; }
+  .mock .arrow { text-align: center; color: #4a6057; font-size: 22px; margin: 4px 0; }
+  .bottom { margin-top: 8px; padding: 13px 18px; border-radius: 13px; background: rgba(86,156,255,.08); border: 1px solid rgba(86,156,255,.24); color: #b9d2ff; font-size: 15px; line-height: 1.6; }
+  .bottom b { color: #d7e6ff; }
+</style>
+<body>
+<div class="wrap">
+  <div class="kicker"><svg class="cube" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z" fill="#5fc45c"/><path d="M3 7l9 4.5L21 7M12 11.5V21.5" stroke="#0b1a0f" stroke-width="1.4" opacity=".55"/></svg>方式 A · 同 Wi-Fi 局域网</div>
+  <h1>同一个 Wi-Fi 下，<span class="accent">不用中继</span></h1>
+  <p class="sub">房主和朋友的电脑连在同一个路由器 / 同一个 Wi-Fi 就能直接联机。</p>
+
+  <div class="cols">
+    <div>
+      <div class="card step"><div class="n">1</div><div><b>房主先启动服务器</b><span>在「开服控制」勾选 EULA 并点「启动服务器」，等顶栏变成「服务器运行中」。</span></div></div>
+      <div class="card step"><div class="n">2</div><div><b>复制局域网地址</b><span>在「联机大厅」卡片<b>最底部</b>找到「局域网 / 端口映射直连」，点地址右边的「复制」。</span></div></div>
+      <div class="card step"><div class="n">3</div><div><b>发给朋友，直接加入</b><span>朋友打开游戏 →「多人游戏」→「添加服务器」→ 粘贴地址 → 完成并加入。</span></div></div>
+    </div>
+    <div class="card mock">
+      <div class="tag">联机大厅 · 最底部</div>
+      <h3>局域网 / 端口映射直连 <span style="color:#7f9188;font-weight:400">（同一 Wi-Fi，或路由器已把端口转发到本机）</span></h3>
+      <div class="addrbox"><span class="addr">192.168.10.109:25565</span><span class="btn">复制</span></div>
+      <div class="arrow">↓</div>
+      <div class="addrbox"><span class="addr" style="font-size:16px;font-weight:600;color:#b9d2ff">朋友在「添加服务器」里粘贴</span><span class="btn" style="background:#17301f;border-color:#2b5738;color:#9ff09a">加入</span></div>
+      <div class="note">⚠ 这个地址只在<b>同一个 Wi-Fi</b> 内有效；异地朋友填了也连不上，请看方式 B。</div>
+    </div>
+  </div>
+
+  <div class="bottom"><b>一眼判断：</b>地址以 <span class="mono">192.168.</span>、<span class="mono">10.</span> 或 <span class="mono">172.16~31.</span> 开头 → 局域网地址，只能同 Wi-Fi 用。异地联机请翻到下一张图。</div>
+</div>
+</body></html>

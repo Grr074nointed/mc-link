@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC Link 图解上手教程</title>
+<style>
+  :root { --bg:#0b0f0e; --card:#121a17; --line:#22302b; --text:#e8f0ec; --muted:#93a39b; --green:#6bd968; --blue:#8db9ff; --gold:#ffd08a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif; line-height:1.75; }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size:36px 36px; }
+  .wrap { position:relative; max-width:1080px; margin:0 auto; padding:44px 24px 80px; }
+  header .kicker { color:var(--green); font-weight:800; letter-spacing:.14em; font-size:13px; }
+  header h1 { font-size:38px; margin:8px 0 10px; letter-spacing:-.5px; }
+  header p { margin:0; color:var(--muted); font-size:17px; }
+  .hero { margin-top:22px; border:1px solid rgba(107,217,104,.3); background:rgba(107,217,104,.07); border-radius:14px; padding:14px 18px; font-size:16px; }
+  .hero b { color:var(--green); }
+  nav.toc { margin:26px 0 8px; display:flex; flex-wrap:wrap; gap:8px; }
+  nav.toc a { text-decoration:none; color:#cfe0d7; background:var(--card); border:1px solid var(--line); padding:7px 12px; border-radius:999px; font-size:13.5px; }
+  nav.toc a:hover { border-color:var(--green); color:#fff; }
+  section { margin-top:38px; }
+  section h2 { font-size:25px; margin:0 0 6px; letter-spacing:-.3px; }
+  section .lead { margin:0 0 14px; color:var(--muted); }
+  figure { margin:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#0e1513; box-shadow:0 16px 36px rgba(0,0,0,.3); }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:10px 16px; color:#8b9c93; font-size:13.5px; border-top:1px solid var(--line); }
+  ol.steps { margin:14px 0 0; padding-left:22px; }
+  ol.steps li { margin:6px 0; color:#cfe0d7; }
+  .note { margin-top:12px; padding:12px 16px; border-radius:12px; background:rgba(255,193,94,.08); border:1px solid rgba(255,193,94,.24); color:#ffd9a0; font-size:14.5px; }
+  .note.blue { background:rgba(86,156,255,.08); border-color:rgba(86,156,255,.24); color:#b9d2ff; }
+  code { font-family:"Cascadia Mono",Consolas,monospace; background:#0d1412; border:1px solid #24332d; padding:1px 6px; border-radius:5px; font-size:.92em; color:#bfe8c0; }
+  pre { background:#0a100e; border:1px solid #24332d; border-radius:10px; padding:12px 14px; overflow:auto; }
+  pre code { border:0; padding:0; background:none; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14.5px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:#9fb0a8; font-weight:700; background:#0e1513; }
+  footer { margin-top:48px; color:#7d8d85; font-size:13.5px; text-align:center; }
+  @media (max-width:720px) { header h1 { font-size:28px; } .wrap { padding:28px 14px 60px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">MC LINK · 图解上手教程</div>
+    <h1>3 分钟看懂怎么用</h1>
+    <p>给第一次打开控制台、不知道从哪点起的你。</p>
+    <div class="hero"><b>先记住一句话：</b>先开服 → 再选联机方式 → 最后把地址发给朋友。全程点按钮，不用记命令，Java 也不用自己装。</div>
+    <nav class="toc">
+      <a href="#f1">1 · 全流程</a>
+      <a href="#f2">2 · 界面地图</a>
+      <a href="#f3">3 · 启动服务器</a>
+      <a href="#f4">4 · 同 Wi-Fi</a>
+      <a href="#f5">5 · 异地中继</a>
+      <a href="#f6">6 · 朋友视角</a>
+      <a href="#f7">7 · 卡住排查</a>
+      <a href="#cheat">速查表</a>
+    </nav>
+  </header>
+
+  <section id="f1">
+    <h2>图 1 · 60 秒看懂全流程</h2>
+    <p class="lead">只有三步：打开控制台 → 启动服务器 → 选联机方式发地址。</p>
+    <figure><img src="tutorial/01-flow.png" alt="60 秒上手三步"><figcaption>顺序不能反：服务器没启动时，朋友一定进不来。</figcaption></figure>
+  </section>
+
+  <section id="f2">
+    <h2>图 2 · 认识界面：6 个区域分别管什么</h2>
+    <p class="lead">图里是「已经开好房」的样子；第一次用只需要先看 ③「开服控制」。</p>
+    <figure><img src="tutorial/02-ui-map.png" alt="控制台界面地图"><figcaption>① 联机大厅　② 服务端控制台　③ 开服控制　④ 存档备份　⑤ 世界配置　⑥ 在线玩家</figcaption></figure>
+  </section>
+
+  <section id="f3">
+    <h2>图 3 · 第一次开服只碰这三个地方</h2>
+    <p class="lead">其他选项保持默认即可。</p>
+    <figure><img src="tutorial/03-start.png" alt="开服控制放大图"><figcaption>① 账号模式保持「离线模式」　② 勾选 EULA　③ 点「▶ 启动服务器」</figcaption></figure>
+    <ol class="steps">
+      <li>账号模式默认就是绿色的「离线模式」，离线账号可以直接进。</li>
+      <li>勾选 EULA；不勾的话点启动会被拦住，那一行会变红抖动并出现红字提示。</li>
+      <li>点「▶ 启动服务器」。第一次会自动下载 Java 和服务端，等进度条走完。</li>
+    </ol>
+    <div class="note blue"><b>怎么算成功？</b>顶栏变成「● 服务器运行中」，右侧控制台出现 <code>Done (x.xxxs)! For help, type "help"</code>。</div>
+  </section>
+
+  <section id="f4">
+    <h2>图 4 · 方式 A：同一个 Wi-Fi（不用中继）</h2>
+    <p class="lead">房主和朋友的电脑连在同一个路由器 / 同一个 Wi-Fi 就能直接联机。</p>
+    <figure><img src="tutorial/04-local.png" alt="同 Wi-Fi 局域网联机"><figcaption>地址以 192.168. / 10. / 172.16~31. 开头 → 只能同 Wi-Fi 用。</figcaption></figure>
+  </section>
+
+  <section id="f5">
+    <h2>图 5 · 方式 B：异地朋友（需要一台公网机器跑中继）</h2>
+    <p class="lead">中继只负责转发流量，朋友不用装任何东西。</p>
+    <figure><img src="tutorial/05-relay.png" alt="异地公网联机与中继"><figcaption>最常见的错：朋友填成了 7000 控制端口；正确的是开房后的房间地址，如 1.2.3.4:30001。</figcaption></figure>
+    <pre><code>python mc_link.py relay --port 7000 --range 30000-30010 --public-host 你的公网IP</code></pre>
+    <div class="note">安全组 / 防火墙要放行 <b>TCP 7000</b> 和 <b>TCP 30000-30010</b>。</div>
+  </section>
+
+  <section id="f6">
+    <h2>图 6 · 朋友那边怎么进（离线账号也可以）</h2>
+    <p class="lead">开房后点「复制邀请文案」，自动带上地址、版本号和下面三步。</p>
+    <figure><img src="tutorial/06-friend.png" alt="朋友视角：离线登录三步"><figcaption>离线模式下名字就是身份：改名 = 换人，背包和权限不会继承。</figcaption></figure>
+  </section>
+
+  <section id="f7">
+    <h2>图 7 · 卡住了？先看这四格</h2>
+    <p class="lead">按顺序排查，比翻日志快。</p>
+    <figure><img src="tutorial/07-troubleshoot.png" alt="常见问题排查"><figcaption>90% 的问题都在：EULA、地址/端口、白名单、关掉黑窗口。</figcaption></figure>
+  </section>
+
+  <section id="cheat">
+    <h2>一页速查</h2>
+    <table>
+      <thead><tr><th>我想……</th><th>怎么做</th></tr></thead>
+      <tbody>
+        <tr><td>启动控制台</td><td>双击 <code>run.bat</code>，或命令行 <code>python mc_link.py</code></td></tr>
+        <tr><td>开服</td><td>「开服控制」勾 EULA → ▶ 启动服务器</td></tr>
+        <tr><td>同 Wi-Fi 朋友加入</td><td>大厅最底部复制 <code>192.168.x.x:25565</code></td></tr>
+        <tr><td>异地朋友加入</td><td>公网机跑 <code>relay</code> → 大厅填中继地址 → 测试延迟 → 开启房间 → 复制地址</td></tr>
+        <tr><td>看谁在线</td><td>「在线玩家」卡片，或控制台输入 <code>list</code></td></tr>
+        <tr><td>给管理员</td><td>控制台输入 <code>op 玩家名</code></td></tr>
+        <tr><td>改标语 / 人数 / 难度</td><td>「世界配置」改完保存 → 重启服务器</td></tr>
+        <tr><td>备份 / 恢复存档</td><td>「存档备份」→ 立即备份；恢复前先停服</td></tr>
+        <tr><td>关服务器</td><td>「开服控制」点「■ 停止」；联机房间也记得点「关闭房间」</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>MC Link 图解上手教程 · 更多细节见 使用说明.md / README.md</footer>
+</div>
+</body>
+</html>

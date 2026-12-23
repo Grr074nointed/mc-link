@@ -8,6 +8,8 @@
 
 ![MC Link 控制台](docs/preview.png)
 
+> **第一次用？看 [图解上手教程](docs/图解上手.md)（7 张图，3 分钟看懂：先开服 → 选联机方式 → 发地址）。** 也可直接打开 [docs/图解上手.html](docs/图解上手.html) 阅读。
+
 ## 功能一览
 
 | 模块 | 说明 |
@@ -106,7 +108,7 @@ mc-link/
 ├─ run.bat                 # Windows 双击启动
 ├─ CHANGELOG.md           # 更新日志
 ├─ 使用说明.md              # 上手步骤 / 常见问题（口语版）
-├─ docs/                   # 控制台截图、实测报告（测试报告.md）与原始数据（testing/）
+├─ docs/                   # 界面截图、图解教程（图解上手.md/.html + tutorial/）、实测报告（测试报告.md）与原始数据（testing/）
 ├─ mclink/
 │  ├─ server.py            # 服务端下载、启停、日志、properties、备份
 │  ├─ ping.py              # Minecraft Server List Ping 协议

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1280px; height: 760px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+  .q { padding: 20px 22px; border-left: 4px solid #6bd968; }
+  .q.gold { border-left-color: #ffc15e; }
+  .q.blue { border-left-color: #569cff; }
+  .q.red { border-left-color: #ff6b6b; }
+  .q h3 { margin: 0 0 8px; font-size: 20px; display: flex; align-items: center; gap: 9px; }
+  .q h3 .dot { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; background: rgba(107,217,104,.13); color: #8fe98c; }
+  .q.gold h3 .dot { background: rgba(255,193,94,.13); color: #ffd08a; }
+  .q.blue h3 .dot { background: rgba(86,156,255,.13); color: #8db9ff; }
+  .q.red h3 .dot { background: rgba(255,107,107,.13); color: #ff9a9a; }
+  .q p { margin: 0; color: #a6b6ae; font-size: 15px; line-height: 1.72; }
+  .q p b { color: #e8f0ec; }
+  .q .cmd { display: inline-block; margin: 2px 2px 0 0; padding: 2px 7px; border-radius: 6px; background: #0d1412; border: 1px solid #24332d; font-family: "Cascadia Mono", Consolas, monospace; font-size: 13px; color: #bfe8c0; }
+  .q ol { margin: 6px 0 0; padding-left: 20px; color: #a6b6ae; font-size: 14.5px; line-height: 1.8; }
+  .q ol b { color: #e8f0ec; }
+</style>
+<body>
+<div class="wrap" style="padding: 40px 52px;">
+  <div class="kicker"><svg class="cube" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z" fill="#5fc45c"/><path d="M3 7l9 4.5L21 7M12 11.5V21.5" stroke="#0b1a0f" stroke-width="1.4" opacity=".55"/></svg>卡住了？先看这 4 条</div>
+  <h1>90% 的问题都在<span class="accent">这四格</span>里</h1>
+  <p class="sub">按顺序排查，比翻日志快。</p>
+
+  <div class="grid">
+    <div class="card q">
+      <h3><span class="dot">1</span>点了「启动服务器」没反应？</h3>
+      <p>先看 <b>EULA 那个方框勾了吗</b>：没勾时那一行会变红抖动 + 出现红字提示。勾上再点一次。还不行就看右侧「服务端控制台」的红色报错，或打开 <span class="cmd">data/logs/web.log</span> 看最后几行。</p>
+    </div>
+    <div class="card q gold">
+      <h3><span class="dot">2</span>朋友连不上？</h3>
+      <p>按顺序看：① 顶栏是「服务器运行中」吗；② 朋友填的是<b>开房后的房间地址</b>（如 <span class="cmd">1.2.3.4:30001</span>）而不是 <span class="cmd">7000</span>；③ 中继安全组放行 TCP <span class="cmd">7000</span> 和 <span class="cmd">30000-30010</span> 了吗；④ 朋友版本和服务端一致吗；⑤ 联机大厅的黄色提示条写了什么原因。</p>
+    </div>
+    <div class="card q blue">
+      <h3><span class="dot">3</span>开了白名单，朋友进不来？</h3>
+      <p>原版机制：没进过服的离线名直接 <span class="cmd">whitelist add</span> 会写入随机 UUID，对不上。正确顺序：</p>
+      <ol><li>控制台输入 <span class="cmd">whitelist off</span></li><li>让朋友进一次服</li><li><b>他在线时</b>执行 <span class="cmd">whitelist add 玩家名</span></li><li><span class="cmd">whitelist on</span></li></ol>
+    </div>
+    <div class="card q red">
+      <h3><span class="dot">4</span>关掉黑窗口后网页断了？</h3>
+      <p>双击 <span class="cmd">run.bat</span> 弹出的黑窗口就是后台程序，<b>别关，最小化就行</b>。关掉 = 控制台和服务器一起停。重新双击 <span class="cmd">run.bat</span>，然后刷新网页即可恢复（存档还在）。</p>
+    </div>
+  </div>
+</div>
+</body></html>

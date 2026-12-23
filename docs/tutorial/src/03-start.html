@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1280px; height: 720px; }
+  .cols { display: grid; grid-template-columns: 1.05fr .95fr; gap: 26px; margin-top: 24px; }
+  .mock { padding: 18px 20px; position: relative; }
+  .mhead { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 800; margin-bottom: 14px; }
+  .mhead .ico { width: 26px; height: 26px; border-radius: 8px; background: rgba(107,217,104,.13); color: #8fe98c; display: grid; place-items: center; font-size: 13px; }
+  .fields { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 10px; }
+  .f label { display: block; font-size: 12px; color: #8b9c93; margin-bottom: 5px; }
+  .f .box { height: 36px; border-radius: 8px; background: #0d1412; border: 1px solid #24332d; display: flex; align-items: center; padding: 0 10px; font-size: 13.5px; color: #dbe7e1; justify-content: space-between; }
+  .mode { margin-top: 12px; padding: 12px 14px; border-radius: 11px; background: rgba(107,217,104,.07); border: 1px solid rgba(107,217,104,.26); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mode b { font-size: 13.5px; color: #9ff09a; display: block; margin-bottom: 2px; }
+  .mode span { font-size: 12px; color: #9fb0a8; line-height: 1.5; }
+  .seg { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid #2b4136; flex: none; }
+  .seg i { font-style: normal; font-size: 12px; padding: 6px 11px; color: #8b9c93; background: #0d1412; }
+  .seg i.on { background: #2a7d3a; color: #fff; font-weight: 700; }
+  .eula { margin-top: 12px; padding: 10px 12px; border-radius: 9px; display: flex; align-items: center; gap: 9px; font-size: 13px; color: #cfe0d7; border: 1px solid transparent; }
+  .eula .chk { width: 17px; height: 17px; border-radius: 4px; background: #55c95f; display: grid; place-items: center; color: #07110a; font-weight: 900; font-size: 12px; flex: none; }
+  .eula.hl { border-color: rgba(255,107,107,.65); background: rgba(255,107,107,.06); box-shadow: 0 0 0 4px rgba(255,107,107,.06); }
+  .btns { margin-top: 14px; display: flex; gap: 8px; }
+  .b { padding: 9px 15px; border-radius: 9px; font-size: 13.5px; font-weight: 800; border: 1px solid #2b4136; background: #16211d; color: #cfe0d7; }
+  .b.primary { background: linear-gradient(180deg, #7be377, #4dbb55); color: #07110a; border-color: #4dbb55; }
+  .b.danger { background: rgba(255,107,107,.12); border-color: rgba(255,107,107,.3); color: #ff9a9a; }
+  .callout { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12.5px; font-weight: 800; color: #07110a; background: linear-gradient(180deg, #ffd08a, #e9a94a); box-shadow: 0 4px 10px rgba(0,0,0,.4); flex: none; }
+  .mode b .callout { margin-left: 6px; vertical-align: -5px; }
+  .eula .callout { margin-left: auto; }
+  .btns .callout { margin-left: 4px; align-self: center; }
+  .side .item { display: flex; gap: 12px; padding: 13px 15px; margin-bottom: 11px; }
+  .side .item .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #07110a; flex: none; background: linear-gradient(180deg, #ffd08a, #e9a94a); }
+  .side .item b { display: block; font-size: 16px; margin-bottom: 3px; }
+  .side .item span { color: #a6b6ae; font-size: 13.5px; line-height: 1.6; }
+  .status { margin-top: 4px; padding: 13px 15px; border-radius: 12px; background: rgba(107,217,104,.07); border: 1px solid rgba(107,217,104,.22); color: #bfe8c0; font-size: 13.5px; line-height: 1.7; }
+  .status b { color: #e8f0ec; }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+</style>
+<body>
+<div class="wrap" style="padding: 40px 52px;">
+  <div class="kicker"><svg class="cube" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z" fill="#5fc45c"/><path d="M3 7l9 4.5L21 7M12 11.5V21.5" stroke="#0b1a0f" stroke-width="1.4" opacity=".55"/></svg>第 2 步 · 放大看「开服控制」</div>
+  <h1>第一次开服，只碰<span class="accent">这三个地方</span></h1>
+  <p class="sub">其他选项都保持默认即可；账号模式默认就是离线模式，不用改。</p>
+
+  <div class="cols">
+    <div class="card mock">
+      <div class="mhead"><span class="ico">▣</span>开服控制</div>
+      <div class="fields">
+        <div class="f"><label>游戏版本</label><div class="box"><span>最新正式版（26.4.1）</span><span style="color:#7f9188">▾</span></div></div>
+        <div class="f"><label>分配内存</label><div class="box"><span>2 GB</span><span style="color:#7f9188">▾</span></div></div>
+        <div class="f"><label>端口</label><div class="box"><span>25565</span></div></div>
+      </div>
+      <div class="mode">
+        <div><b>● 账号模式：离线模式 <span class="callout">1</span></b><span>离线账号 / PCL2 / HMCL / BakaXL 可直接进服，不需要正版。</span></div>
+        <div class="seg"><i class="on">离线模式</i><i>正版验证</i></div>
+      </div>
+      <div class="eula hl"><span class="chk">✓</span><span>我已阅读并同意 Minecraft 最终用户许可协议（EULA）</span><span class="callout">2</span></div>
+      <div class="btns"><span class="b primary">▶ 启动服务器</span><span class="b danger">■ 停止</span><span class="b">↻ 重启</span><span class="callout">3</span></div>
+    </div>
+
+    <div class="side">
+      <div class="card item"><div class="n">1</div><div><b>账号模式保持「离线模式」</b><span>默认就是绿色那个；除非你明确要正版验证，否则别动它。</span></div></div>
+      <div class="card item"><div class="n">2</div><div><b>勾选 EULA</b><span>就在启动按钮上面。不勾的话点启动会被拦住：那一行会变红抖动并出现红字提示。</span></div></div>
+      <div class="card item"><div class="n">3</div><div><b>点「▶ 启动服务器」</b><span>第一次会自动下载便携版 Java 和服务端（有进度条），耐心等一会儿。</span></div></div>
+      <div class="status"><b>怎么算成功？</b>顶栏变成「● 服务器运行中」，右侧控制台出现 <span class="mono">Done (x.xxxs)! For help, type "help"</span>，就说明可以叫朋友了。</div>
+    </div>
+  </div>
+</div>
+</body></html>
